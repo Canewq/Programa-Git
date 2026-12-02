@@ -1,0 +1,24 @@
+/* ---------- Accesibilidad: foco visible, notificaciones y menú móvil ---------- */
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; border-radius: 8px; }
+.sidebar :focus-visible, .login-left :focus-visible { outline-color: var(--mustard); }
+.btn-primary:focus-visible { outline-color: var(--wine); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Botón de hamburguesa (solo se ve en tablet y celular) */
+.burger { display: none; width: 46px; height: 46px; border-radius: 12px; background: var(--white); border: 1px solid var(--line); place-items: center; flex-shrink: 0; color: var(--wine); }
+.scrim { display: none; }
+
+/* Panel de notificaciones de la campana */
+.notif-wrap { position: relative; }
+.bell:hover { background: var(--cream-2); }
+.notif { position: absolute; right: 0; top: 56px; width: 340px; max-width: calc(100vw - 32px); background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(74,41,59,.18); z-index: 30; overflow: hidden; }
+.notif h3 { font-size: 15px; padding: 14px 16px 10px; }
+.notif ul { list-style: none; max-height: 340px; overflow: auto; }
+.notif li button { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 11px 16px; border-top: 1px solid var(--line); }
+.notif li button:hover { background: var(--hover); }
+.notif li b { font-size: 13.5px; } .notif li small { font-size: 12.5px; color: var(--muted); }
+.notif li.stock b::before, .notif li.ped b::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.notif li.ped b::before { background: var(--warn); } .notif li.stock b::before { background: var(--bad); }
+.notif .vacio { padding: 18px 16px 20px; font-size: 13.5px; color: var(--muted); }
+.bell i[hidden] { display: none; }

@@ -1,0 +1,36 @@
+/* ============================================================
+   VARIABLES DE DISEÑO (guía de estilos de Sancochos La Chachi)
+   Todos los colores, fuentes y medidas se definen aquí una sola vez.
+   Para cambiar el aspecto de la app, edita solo este archivo.
+   ============================================================ */
+:root {
+  /* Colores de marca (los 4 del diseño de Figma + blanco) */
+  --cream: #FAF2E9;      /* fondo general */
+  --wine: #4B293A;       /* vino oscuro: barra lateral y textos */
+  --wine2: #642729;      /* vino: detalles y círculos decorativos */
+  --mustard: #F2D05F;    /* amarillo: botones y elemento activo */
+  --white: #FFFFFF;      /* tarjetas, tablas y formularios */
+
+  /* Apoyo */
+  --line: #EBDFD2;       /* bordes suaves */
+  --cream-2: #F6E9DA; --hover: #FFFBF5; --off: #E6DDDA;
+  --tan: #C8A48D;        /* tercer color de los gráficos */
+  --muted: #76666B;      /* texto secundario (oscurecido para buen contraste) */
+
+  /* Colores de estado: fondo (-bg) y texto */
+  --ok-bg: #D8EFE0;   --ok: #256B4C;     /* entregado, disponible, stock normal */
+  --warn-bg: #FCE3B8; --warn: #8F5600;   /* pendiente, stock bajo */
+  --yel-bg: #FBEFC2;  --yel: #7A6200;    /* en preparación, transporte */
+  --bad-bg: #F8D7D3;  --bad: #A93226;    /* agotado, eliminar, errores */
+  --gray-bg: #EDE3DF; --gray: #6E5F64;   /* inactivo, otros gastos */
+  --bad-soft: #FBE3E0; --bad-dark: #A93226; --bad-line: #E5604F; --dot: #D64545;
+
+  /* Tipografías */
+  --font: 'DM Sans', system-ui, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+
+  /* Formas y sombras */
+  --radius: 20px; --radius-sm: 12px;
+  --shadow: 0 4px 16px rgba(74, 41, 59, .06);
+  --sidebar-w: 250px;
+}

@@ -1,0 +1,11 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { font-family: var(--font); background: var(--cream); color: var(--wine); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+
+.btn-primary { display: flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px;
+  background: var(--mustard); color: var(--wine); font-weight: 700; font-size: 14px;
+  filter: drop-shadow(0 4px 6px rgba(242,209,94,.45)); transition: transform .12s, filter .12s; }
+.btn-primary:hover { transform: translateY(-1px); filter: drop-shadow(0 6px 8px rgba(242,209,94,.6)); }
+.btn-primary.full { width: 100%; }

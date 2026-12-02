@@ -1,0 +1,9 @@
+/* Orden de carga: primero variables y base, al final la adaptación a pantallas pequeñas */
+@import './variables.css';
+@import './base.css';
+@import './login.css';
+@import './layout.css';
+@import './componentes.css';
+@import './pantallas.css';
+@import './accesibilidad.css';
+@import './responsive.css';

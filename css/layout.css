@@ -1,0 +1,32 @@
+/* ---------- Layout ---------- */
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; flex-shrink: 0; background: var(--wine); padding: 36px 24px 24px; display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh; min-height: 720px; }
+.side-logo { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 28px; color: var(--mustard); }
+.side-logo .brand-1 { font-size: 24px; color: var(--cream); }
+.side-logo .brand-2 { font-size: 28px; color: var(--mustard); }
+.nav { display: flex; flex-direction: column; gap: 6px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; width: 100%;
+  font-size: 15px; font-weight: 500; color: var(--cream); text-align: left; transition: background .12s; }
+.nav-item:hover { background: rgba(250,242,233,.08); }
+.nav-item.active { background: var(--mustard); color: var(--wine); font-weight: 600; }
+.nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+.spacer { flex: 1; }
+.divider { height: 1px; background: var(--cream); }
+.profile { display: flex; align-items: center; gap: 12px; padding-top: 16px; width: 100%; text-align: left; color: var(--cream); }
+.avatar { border-radius: 50%; background: var(--mustard); color: var(--wine); font-weight: 700; display: grid; place-items: center; }
+.profile .avatar { width: 42px; height: 42px; font-size: 16px; }
+.profile b { display: block; font-size: 14px; font-weight: 600; }
+.profile span { font-size: 12px; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { height: 76px; padding: 16px 32px; display: flex; align-items: center; gap: 16px; }
+.search { width: 400px; height: 46px; border-radius: 24px; padding: 12px 18px; gap: 10px; }
+.top-spacer { flex: 1; }
+.bell { position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--white); border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--wine); }
+.bell i { position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+.topbar .avatar { width: 46px; height: 46px; background: var(--wine); color: var(--mustard); font-size: 16px; }
+.body { padding: 4px 32px 32px; }
+.page-title { font-size: 28px; font-weight: 700; }
+.page-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }

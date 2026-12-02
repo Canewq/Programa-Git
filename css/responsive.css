@@ -1,0 +1,52 @@
+/* ============================================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+   Escritorio (más de 1100 px): diseño original de Figma, sin cambios.
+   Tablet (hasta 1100 px) y celular (hasta 640 px): se reorganizan las tarjetas.
+   Hasta 900 px la barra lateral pasa a ser un menú que se abre con el botón ☰.
+   ============================================================ */
+@media (max-width: 1100px) {
+  .grid4 { grid-template-columns: repeat(2, 1fr); }
+  .dash2 { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: repeat(2, 1fr); }
+  .body { padding: 4px 24px 28px; max-width: none; }
+  .topbar { padding: 16px 24px; }
+}
+@media (max-width: 900px) {
+  .burger { display: grid; }
+  .sidebar { position: fixed; left: 0; top: 0; height: 100%; min-height: 0; overflow-y: auto; z-index: 60; transform: translateX(-105%); transition: transform .22s ease; box-shadow: none; }
+  .sidebar.open { transform: none; box-shadow: 8px 0 32px rgba(0,0,0,.3); }
+  .scrim.show { display: block; position: fixed; inset: 0; background: rgba(75,41,58,.55); z-index: 55; }
+  .search { width: auto; flex: 1; min-width: 0; }
+  .top-spacer { display: none; }
+  .ib { padding: 9px; }
+  .nav-item, .pill, .chip { min-height: 44px; }
+  .tbl { min-width: 640px; } .tcard, .scroll, .pad { overflow-x: auto; }
+  .dash2 > *, .grid3 > *, .grid4 > *, .split > * { min-width: 0; } /* evita que una tabla ancha estire la página */
+}
+@media (max-width: 800px) {
+  /* Inicio de sesión: el panel de marca queda arriba y el formulario abajo */
+  .login { flex-direction: column; }
+  .login-left { flex: none; padding: 40px 16px 56px; }
+  .login-logo { width: 104px; height: 104px; } .login-logo svg { width: 60px; height: 60px; }
+  .login-left .brand-1 { font-size: 38px; } .login-left .brand-2 { font-size: 44px; } .tagline { font-size: 16px; }
+  .login-left .c1 { width: 320px; height: 320px; bottom: -150px; } .login-left .c2 { width: 220px; height: 220px; top: -90px; right: -70px; }
+  .login-right { flex: 1; padding: 28px 0 32px; }
+}
+@media (max-width: 640px) {
+  .grid3, .grid4 { grid-template-columns: 1fr; }
+  .body { padding: 4px 16px 24px; } .topbar { padding: 12px 16px; gap: 10px; }
+  .head { flex-direction: column; align-items: stretch; } .head-r { flex-wrap: wrap; } .head-r .btn-primary, .head .btn-primary { justify-content: center; }
+  .page-title { font-size: 24px; }
+  .bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .tabs { overflow-x: auto; padding-bottom: 4px; flex-wrap: nowrap; } .pill { white-space: nowrap; }
+  .topbar .avatar { display: none; }
+  .row2 { grid-template-columns: 1fr; }
+  .overlay { padding: 0; align-items: end; } .modal { width: 100% !important; border-radius: 24px 24px 0 0; max-height: 92vh; padding: 20px 16px; }
+  .line { flex-wrap: wrap; } .line .grow { flex-basis: 100%; } .lt { margin-left: auto; }
+  .m-foot { flex-direction: column-reverse; } .m-foot button { width: 100%; justify-content: center; }
+  .donut { flex-direction: column; align-items: flex-start; }
+  .bars { height: 160px; } .bar1 { width: 26px; }
+  .login-card { padding: 28px 22px; }
+  .toasts { left: 16px; right: 16px; bottom: 16px; } .notif { position: fixed; left: 16px; right: 16px; top: 76px; width: auto; max-width: none; }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Sancochos La Chachi · Diseño front-end hecho con HTML, CSS y JavaScript (sin librerías) -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4B293A">
+  <title>Sancochos La Chachi · Sistema interno</title>
+  <!-- Fuentes (si no hay internet se usan las del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap">
+  <!-- Estilos: estilos.css importa los demás archivos de la carpeta css -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== PANTALLA 1: INICIO DE SESIÓN ===== -->
+  <div class="login" id="login" hidden>
+    <section class="login-left">
+      <div class="c1"></div><div class="c2"></div>
+      <div class="login-logo">
+        <svg width="84" height="84" viewBox="7 2 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 12c-3 4 3 7 0 11M42 12c-3 4 3 7 0 11M54 12c-3 4 3 7 0 11"/><path d="M12 38h60"/><path d="M21 38c0 15 8 24 21 24s21-9 21-24"/></svg>
+      </div>
+      <span class="brand-1">Sancochos</span>
+      <span class="brand-2">La Chachi</span>
+      <span class="tagline">Tradición que se disfruta en casa</span>
+    </section>
+    <section class="login-right">
+      <form class="login-card" id="form-login" novalidate>
+        <div><h1>¡Bienvenida!</h1><p class="sub">Inicia sesión para administrar tu negocio</p></div>
+        <div id="e-login"></div>
+        <div class="field">
+          <label for="u">Usuario</label>
+          <div class="input-wrap"><span data-ic="usuario" class="ic" style="width:18px;height:18px"></span><input id="u" placeholder="Escribe tu usuario" autocomplete="username"></div>
+          <div id="e-u"></div>
+        </div>
+        <div class="field">
+          <label for="p">Contraseña</label>
+          <div class="input-wrap"><span data-ic="candado" class="ic" style="width:18px;height:18px"></span><input id="p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+          <div id="e-p"></div>
+        </div>
+        <button type="submit" class="btn-primary full"><span data-ic="mas" class="ic" style="width:18px;height:18px"></span> Iniciar sesión</button>
+        <button type="button" class="link-forgot" data-a="olvido">¿Olvidaste tu contraseña?</button>
+      </form>
+      <p class="login-foot">Sistema de uso interno · Sancochos La Chachi</p>
+    </section>
+  </div>
+
+  <!-- ===== APLICACIÓN (se muestra después de iniciar sesión) ===== -->
+  <div class="app" id="app" hidden>
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <div class="side-logo">
+        <svg width="54" height="54" viewBox="7 2 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 12c-3 4 3 7 0 11M42 12c-3 4 3 7 0 11M54 12c-3 4 3 7 0 11"/><path d="M12 38h60"/><path d="M21 38c0 15 8 24 21 24s21-9 21-24"/></svg>
+        <span class="brand-1">Sancochos</span>
+        <span class="brand-2">La Chachi</span>
+      </div>
+      <nav class="nav" id="menu"><!-- los botones del menú los crea app.js --></nav>
+      <div class="spacer"></div>
+      <button class="nav-item" type="button" data-a="config"><span data-ic="sol" class="ic" style="width:20px;height:20px"></span> Configuración</button>
+      <div class="divider"></div>
+      <button class="profile" type="button" title="Cerrar sesión" data-a="salir">
+        <span class="avatar">A</span>
+        <span><b id="perfil-nombre">Admin</b><span id="perfil-rol">Administradora</span></span>
+      </button>
+    </aside>
+    <div class="scrim" id="scrim" data-a="menuCerrar"></div>
+
+    <div class="main">
+      <!-- Barra superior -->
+      <header class="topbar">
+        <button class="burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" data-a="menu"><span data-ic="menu" class="ic" style="width:22px;height:22px"></span></button>
+        <label class="input-wrap search"><span data-ic="buscar" class="ic" style="width:18px;height:18px"></span><input id="buscar" placeholder="Buscar pedidos, productos, clientes..." aria-label="Buscar"></label>
+        <div class="top-spacer"></div>
+        <div class="notif-wrap" id="notif-wrap">
+          <button class="bell" type="button" id="campana" aria-label="Notificaciones" data-a="campana"><span data-ic="campana" class="ic" style="width:20px;height:20px"></span><i hidden></i></button>
+          <div id="notif"></div>
+        </div>
+        <div class="avatar">A</div>
+      </header>
+      <!-- Aquí se dibuja la sección activa -->
+      <main class="body" id="contenido"></main>
+    </div>
+  </div>
+
+  <!-- Ventanas emergentes y avisos -->
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Scripts (el orden importa: cada archivo usa los anteriores) -->
+  <script src="js/iconos.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pedidos-productos.js"></script>
+  <script src="js/inventario-finanzas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
